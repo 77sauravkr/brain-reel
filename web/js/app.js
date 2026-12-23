@@ -7,6 +7,7 @@ import { LEVELS } from '../content/levels.js';
 import * as core from './core.js';
 import { h, $, buzz, toast, share } from './ui.js';
 import { robotScreen } from './robot-screen.js';
+import { gamesScreen, duelScreen } from './games.js';
 
 const KEY = 'brainreel';
 const WRITTEN = [...CARDS, ...INTERVIEW];
@@ -268,12 +269,25 @@ function me() {
 }
 
 /* ---------- Tabs ---------- */
-const screens = { feed, detective, dungeon, robot: () => robotScreen({ show, state, save, today, levels: LEVELS }), me };
+const games = () => gamesScreen({ show, state, save, today, back: () => go('games') }, [
+  ['⚔️', 'Algo Dungeon', 'DSA · pick the weapon', dungeon],
+  ['🤖', 'Robot Warehouse', 'Loops and functions', () => robotScreen({ show, state, save, today, levels: LEVELS })],
+]);
+const screens = { feed, detective, games, me };
 function go(name) {
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.go === name));
   screens[name]();
 }
 document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => go(b.dataset.go)));
 header();
-go('feed');
+// A friend's duel link opens straight into the duel.
+function start() {
+  const duel = location.hash.startsWith('#duel=') && location.hash;
+  if (!duel) return go('feed');
+  history.replaceState(null, '', location.pathname);
+  go('games');
+  duelScreen({ show, state, save, today, back: () => go('games') }, duel);
+}
+window.addEventListener('hashchange', () => { if (location.hash.startsWith('#duel=')) start(); });
+start();
 if ('serviceWorker' in navigator && !window.Capacitor) navigator.serviceWorker.register('sw.js');

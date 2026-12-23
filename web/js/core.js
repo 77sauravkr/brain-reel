@@ -6,7 +6,7 @@ export const dayKey = (d = new Date()) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 export const dayNumber = key => Math.floor(Date.parse(key + 'T00:00:00Z') / DAY);
 
-export const fresh = () => ({ xp: 0, streak: 0, best: 0, lastDay: '', day: null, start: '', review: {}, topics: {}, cases: {}, levels: {}, dungeonBest: 0, sound: true, remind: '' });
+export const fresh = () => ({ xp: 0, streak: 0, best: 0, lastDay: '', day: null, start: '', review: {}, topics: {}, cases: {}, levels: {}, dungeonBest: 0, games: {}, sound: true, remind: '' });
 
 export function shuffle(list, rng = Math.random) {
   const a = [...list];
