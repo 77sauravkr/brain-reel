@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">BrainReel</string>
+    <string name="title_activity_main">BrainReel</string>
+    <string name="package_name">in.souravkr.brainreel</string>
+    <string name="custom_url_scheme">in.souravkr.brainreel</string>
+</resources>
